@@ -1,0 +1,70 @@
+# Environment & Secrets
+.env
+.env.*
+!**/.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*credentials*.json
+auth.json
+
+# Database Dumps & Local DB Files
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+database/init-scripts/*
+!database/init-scripts/.gitkeep
+
+# Runtime WA API & n8n (jika di-bind-mount secara lokal)
+wa/sessions/
+wa/.wwebjs_auth/
+wa/.wwebjs_cache/
+wa/data/
+n8n/data/
+n8n/.n8n/
+
+# Laravel Dependencies, Build, Storage & Debug
+**/vendor/
+**/node_modules/
+**/public/build/
+**/public/hot
+**/public/storage
+**/storage/*.key
+**/storage/pail
+**/storage/logs/*
+!**/storage/logs/.gitignore
+**/storage/app/public/*
+!**/storage/app/public/.gitignore
+**/storage/app/private/*
+!**/storage/app/private/.gitignore
+**/storage/framework/cache/data/*
+!**/storage/framework/cache/data/.gitignore
+**/storage/framework/sessions/*
+!**/storage/framework/sessions/.gitignore
+**/storage/framework/testing/*
+!**/storage/framework/testing/.gitignore
+**/storage/framework/views/*
+!**/storage/framework/views/.gitignore
+**/bootstrap/cache/*.php
+!**/bootstrap/cache/.gitignore
+project/NEPMiniSoccer/debug.php
+
+# Logs & Test Cache
+*.log
+.phpunit.result.cache
+**/.phpunit.cache/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/
+*.swp
+*.swo
