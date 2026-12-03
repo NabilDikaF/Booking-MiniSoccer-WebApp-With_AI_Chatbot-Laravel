@@ -24,7 +24,7 @@ class OtpService
     private const MAX_ATTEMPTS    = 3;
 
     /**
-     * Generate an OTP code, store it in the session, and send it via email.
+     * Send a pre-built OTP mailable via email (OTP must already be stored via generateAndStore()).
      *
      * @param  string    $prefix  Namespacing key ('register' | 'reset'), prevents cross-flow collisions.
      * @param  string    $email
@@ -33,22 +33,7 @@ class OtpService
      */
     public function send(string $prefix, string $email, object $mailable): array
     {
-        $otp = random_int(10000, 99999);
-
-        Session::put("{$prefix}_otp_{$email}", [
-            'otp'        => $otp,
-            'expires_at' => now()->addMinutes(self::OTP_TTL_MINUTES),
-        ]);
-
-        // Pass the mailable instance that already contains the OTP
-        // so this service stays decoupled from specific Mail classes.
-        // The caller constructs the mailable with $otp before calling send().
         try {
-            // Re-instantiate with the actual OTP since the caller doesn't have it yet.
-            // We expose the generated OTP via a temporary session so the mailable
-            // can be constructed by the caller (see OtpController).
-            // Actually — we accept the mailable already built, so the caller DOES
-            // have the OTP. Use the approach: caller calls generateOtp() first.
             Mail::to($email)->send($mailable);
 
             return ['success' => true, 'message' => 'Kode OTP telah dikirim ke email Anda.'];
@@ -72,6 +57,7 @@ class OtpService
             'otp'        => $otp,
             'expires_at' => now()->addMinutes(self::OTP_TTL_MINUTES),
         ]);
+        Session::forget("{$prefix}_otp_attempts_{$email}");
 
         return $otp;
     }

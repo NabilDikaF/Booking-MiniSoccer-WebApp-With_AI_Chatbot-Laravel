@@ -105,7 +105,9 @@ class JadwalController extends Controller
             }
         }
 
-        Jadwal::insertOrIgnore($dataJadwal);
+        foreach (array_chunk($dataJadwal, 500) as $chunk) {
+            Jadwal::insertOrIgnore($chunk);
+        }
 
         return redirect()->route('jadwal.index')
                          ->with('success', 'Jadwal lapangan berhasil ditambahkan!');
