@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="csrf-token" content="{{ csrf_token() }}"/>
     <title>@yield('title', 'NEP Mini Soccer')</title>
     
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -376,7 +377,7 @@
         const messagesContainer = document.getElementById('chatbot-messages');
         const quickPromptsEl = document.getElementById('chatbot-quick-prompts');
 
-        const WEBHOOK_URL = 'http://localhost:5678/webhook/09a64a8a-e0b9-4047-bde4-54012ae29c07';
+        const WEBHOOK_URL = '/chatbot/send';
         // Persist session ID per browser tab so conversation history stays intact across pages
         let sessionId = sessionStorage.getItem('nep_chat_session_id');
         if (!sessionId) {
@@ -501,9 +502,14 @@
                     source: 'website'
                 };
 
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
                 const response = await fetch(WEBHOOK_URL, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
                     body: JSON.stringify(payload)
                 });
 

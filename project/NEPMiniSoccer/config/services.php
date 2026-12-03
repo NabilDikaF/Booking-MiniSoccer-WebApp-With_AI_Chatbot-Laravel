@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'n8n' => [
+        'chatbot_webhook_url' => env(
+            'N8N_CHATBOT_WEBHOOK_URL',
+            'http://n8n:5678/webhook/09a64a8a-e0b9-4047-bde4-54012ae29c07'
+        ),
+    ],
+
 ];

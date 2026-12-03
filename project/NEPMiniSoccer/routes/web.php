@@ -14,9 +14,13 @@ use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\OtpController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\ChatbotController;
 
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
+Route::post('/chatbot/send', [ChatbotController::class, 'send'])
+    ->middleware('throttle:20,1')
+    ->name('chatbot.send');
 
 
 Route::middleware('guest')->group(function () {
